@@ -13,20 +13,6 @@ spec:
   - match:
     - uri:
         prefix: "/snack/"
-      headers:
-        test:
-          exact: "true"
-    rewrite:
-      uri: "/"
-    route:
-    - destination:
-        host: uikit-snack
-        subset: new
-        port:
-          number: 8080
-  - match:
-    - uri:
-        prefix: "/snack/"
       withoutHeaders:
         ui-uikit-snack: {}
     rewrite:
@@ -34,6 +20,6 @@ spec:
     route:
     - destination:
         host: uikit-snack
-        subset: old
+        subset: stable
         port:
           number: 8080

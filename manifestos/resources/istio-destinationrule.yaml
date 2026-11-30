@@ -10,9 +10,6 @@ spec:
     loadBalancer:
       simple: ROUND_ROBIN
   subsets:
-  - name: new
+  - name: stable
     labels:
-      version: new
-  - name: old
-    labels:
-      version: old
+      version: stable

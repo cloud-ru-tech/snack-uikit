@@ -2,28 +2,28 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: uikit-snack-old
+  name: uikit-snack
   namespace: ui-uikit-snack
   labels:
     app: uikit-snack
-    version: old
+    version: stable
 spec:
   replicas: 2
   selector:
     matchLabels:
-      version: old
+      version: stable
   template:
     metadata:
       labels:
         app: uikit-snack
-        version: old
+        version: stable
       annotations:
         sidecar.istio.io/proxyCPU: "10m"
         sidecar.istio.io/proxyMemory: "64Mi"
     spec:
       containers:
-      - name: uikit-snack-old
-        image: old
+      - name: uikit-snack
+        image: app
         env:
         - name: LOG_LEVEL
           value: 'info'
